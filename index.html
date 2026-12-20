@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Explore three robot fleets, compare inference locations, interrupt a wireless link and examine what a proposed update would still need.">
+  <title>Before the Update Reaches the Fleet · Lesson 3</title>
+  <link rel="icon" href="A005_update_package.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="view.css">
+  <link rel="stylesheet" href="controls.css">
+  <script defer src="content.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="view.js"></script>
+  <script defer src="state.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><g stroke="#20242b" stroke-width="2.5" stroke-linejoin="round">
+        <path fill="#fff2be" d="M3 12L22 2l19 10-19 10Z"/><path fill="#dceffd" d="M3 12l19 10v20L3 32Z"/>
+        <path fill="#d4f3e5" d="M41 12L22 22v20l19-10Z"/><path d="M13 7l19 10v9" fill="none"/>
+      </g></svg>
+      <div><small>Lesson 03</small><strong>Fleet demo</strong></div>
+    </div>
+    <nav id="steps" aria-label="Demo stages"></nav>
+    <strong id="still" hidden></strong>
+    <div class="tools">
+      <a href="fleet.pdf" target="_blank" rel="noopener" title="Open the reading copy" aria-label="Open the reading PDF"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>PDF</a>
+      <button id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      <button id="tools" aria-label="Demo options" aria-haspopup="dialog" title="Demo options"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
+    </div>
+  </header>
+  <div id="canvas">
+    <main id="stage" class="display" aria-live="polite" aria-atomic="true">
+      <p id="loading">Opening the fleet demo… <a href="fleet.pdf">Read the illustrated PDF</a></p>
+    </main>
+  </div>
+  <footer>
+    <p id="message" role="status" hidden></p>
+    <div id="bar">
+      <button id="back" aria-label="Back" title="Back (Left arrow)"><svg viewBox="0 0 24 24"><path d="M19 12H4m7-7-7 7 7 7"/></svg><span>Back</span></button>
+      <div id="choices" role="group" aria-label="Explore the current stage"></div>
+      <div class="movement">
+        <button id="replay" title="Replay animation" aria-label="Replay animation"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.5-6.3L3 8m0-6v6h6"/></svg></button>
+        <button id="pause" hidden>Pause</button>
+        <button id="finish" hidden>Show final</button>
+        <button id="next" class="primary"><span>Next</span><svg viewBox="0 0 24 24"><path d="M5 12h15m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="options" aria-labelledby="option-title">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2 id="option-title">Demo options</h2>
+    <label><input type="checkbox" id="reduced"> Reduce motion</label>
+    <button id="reset">Reset this stage</button>
+    <button id="static">Use static comparison</button>
+    <button id="save">Save snapshot</button>
+    <button id="restore">Restore snapshot…</button>
+    <input hidden id="file" type="file" accept=".json,application/json">
+    <button id="restart">Start over…</button>
+    <p>Use the arrows to move, Tab and Enter to choose, and F for full screen. Your choices stay in this tab. Save a snapshot to continue later.</p>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="clear-title">
+    <h2 id="clear-title">Start over?</h2>
+    <p>Your proposal and comparisons will be cleared.</p>
+    <form method="dialog"><button autofocus>Cancel</button><button id="yes" class="primary">Start over</button></form>
+  </dialog>
+</body>
+</html>
